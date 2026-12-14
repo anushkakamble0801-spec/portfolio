@@ -1,0 +1,500 @@
+
+.architecture-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 125px 10%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(
+      ellipse at 85% 45%,
+      rgba(77, 89, 180, 0.09),
+      transparent 48%
+    );
+}
+
+.architecture-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -2.5px;
+  color: #f1f4fc;
+}
+
+.architecture-heading h2 span {
+  color: #8daaff;
+}
+
+.architecture-heading > p {
+  max-width: 600px;
+  margin-top: 20px;
+  color: #9ba9c2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.architecture-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+
+.architecture-tab {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 18px;
+  color: #8e9bb5;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.architecture-tab span {
+  color: #657694;
+  font-size: 10px;
+}
+
+.architecture-tab:hover,
+.architecture-tab.active {
+  color: #dce6ff;
+}
+
+.architecture-tab.active {
+  border-bottom-color: #8baaff;
+}
+
+.architecture-project-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 35px 0;
+}
+
+.architecture-overline,
+.details-overline {
+  color: #829ee0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.architecture-project-info h3 {
+  margin-top: 10px;
+  color: #edf2ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+}
+
+.architecture-project-info p {
+  max-width: 620px;
+  margin-top: 9px;
+  color: #9ba9c2;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.architecture-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  font-size: 10px;
+}
+
+.architecture-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.status-built {
+  color: #9ed9c4;
+  background: rgba(76, 175, 140, 0.08);
+}
+
+.status-built > span {
+  background: #70d5ad;
+  box-shadow: 0 0 10px rgba(112,213,173,0.6);
+}
+
+.status-progress {
+  color: #e3c58b;
+  background: rgba(210, 164, 80, 0.08);
+}
+
+.status-progress > span {
+  background: #e3b96f;
+}
+
+.architecture-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.architecture-flow,
+.architecture-details {
+  min-width: 0;
+  padding: 25px;
+  background: rgba(12, 20, 38, 0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+}
+
+.flow-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #7485a5;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.architecture-node {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  text-align: left;
+  color: #eaf0ff;
+  background: linear-gradient(
+    120deg,
+    rgba(28, 43, 72, 0.72),
+    rgba(16, 25, 46, 0.8)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.architecture-node:hover {
+  border-color: rgba(139,170,255,0.4);
+}
+
+.architecture-node.selected {
+  border-color: rgba(139,170,255,0.75);
+  background: rgba(74, 101, 169, 0.2);
+  box-shadow: 0 0 25px rgba(87, 125, 220, 0.09);
+}
+
+.node-number {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: #9eb7ff;
+  background: rgba(120,156,255,0.1);
+  border-radius: 7px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+}
+
+.node-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.node-type {
+  color: #849bc9;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.node-main strong {
+  color: #e9efff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.node-tech {
+  color: #8593ad;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.node-indicator {
+  color: #8daaff;
+  font-size: 12px;
+}
+
+.flow-connector {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(120,156,255,0.5),
+    rgba(120,156,255,0.12)
+  );
+}
+
+.flow-arrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #9bb5ff;
+  background: #111c32;
+  border-radius: 50%;
+  font-size: 13px;
+  animation: flowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes flowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+.architecture-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(89, 105, 190, 0.12),
+      transparent 55%
+    ),
+    rgba(12, 20, 38, 0.88);
+}
+
+.details-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.details-content h3 {
+  margin-top: 18px;
+  color: #edf2ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(23px, 2.5vw, 30px);
+  line-height: 1.25;
+}
+
+.details-type {
+  width: fit-content;
+  margin-top: 13px;
+  padding: 7px 10px;
+  color: #a8bbf1;
+  background: rgba(120,156,255,0.1);
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.details-description {
+  margin-top: 24px;
+  color: #a4b0c8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.details-divider {
+  height: 1px;
+  margin: 27px 0;
+  background: rgba(255,255,255,0.09);
+}
+
+.details-content h4 {
+  margin-bottom: 19px;
+  color: #8199c9;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+
+.details-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+  list-style: none;
+}
+
+.details-content li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #bdc8dd;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.details-content li > span {
+  color: #91adff;
+}
+
+.details-tech,
+.details-status {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.details-tech > span,
+.details-status > span {
+  color: #8293b3;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.details-tech p {
+  margin-top: 10px;
+  color: #b7c8ed;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.details-status strong {
+  display: block;
+  margin-top: 9px;
+  color: #d6e0f6;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.architecture-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  color: #7786a2;
+  font-size: 10px;
+}
+
+.architecture-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-active {
+  background: #8daaff;
+}
+
+.legend-flow {
+  background: #70d5ad;
+}
+
+@media (max-width: 900px) {
+  .architecture-section {
+    padding: 100px 7%;
+  }
+
+  .architecture-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-details {
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 560px) {
+  .architecture-section {
+    padding: 78px 7%;
+  }
+
+  .architecture-tabs {
+    gap: 4px;
+    margin-top: 30px;
+  }
+
+  .architecture-tab {
+    gap: 8px;
+    padding: 13px 10px;
+    font-size: 11px;
+  }
+
+  .architecture-project-info {
+    flex-direction: column;
+    margin: 28px 0;
+  }
+
+  .architecture-project-info h3 {
+    font-size: 22px;
+  }
+
+  .architecture-flow,
+  .architecture-details {
+    padding: 17px;
+  }
+
+  .flow-heading {
+    font-size: 8px;
+  }
+
+  .architecture-node {
+    grid-template-columns: 30px minmax(0, 1fr) 14px;
+    gap: 10px;
+    padding: 13px 11px;
+  }
+
+  .node-number {
+    width: 29px;
+    height: 29px;
+  }
+
+  .node-main strong {
+    font-size: 12px;
+  }
+
+  .node-tech {
+    font-size: 9px;
+  }
+
+  .architecture-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-arrow {
+    animation: none;
+  }
+}

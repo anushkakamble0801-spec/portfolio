@@ -1,0 +1,69 @@
+
+@media (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+
+  .celestial-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    z-index: 99999;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .target-square {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter:
+      drop-shadow(0 0 5px rgba(145, 174, 255, 0.8))
+      drop-shadow(0 0 12px rgba(125, 105, 255, 0.45));
+    animation: targetPulse 3s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  .target-corners {
+    stroke: #b7ceff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .target-star {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 5px #a9c9ff);
+  }
+
+  .target-dot {
+    fill: #b7ceff;
+  }
+
+  .cursor-hover .target-square {
+    transform: scale(1.25);
+  }
+
+  .cursor-hover .target-corners {
+    stroke: #ffffff;
+  }
+
+  @keyframes targetPulse {
+    0%, 100% {
+      opacity: 0.85;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .celestial-cursor {
+    display: none;
+  }
+}
