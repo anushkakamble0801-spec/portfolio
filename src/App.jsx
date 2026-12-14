@@ -22,7 +22,7 @@ import {
   ArrowDown,
 } from 'lucide-react'
 import ArchitectureExplorer from './ArchitectureExplorer'
-
+import TechnicalConstellation from './TechnicalConstellation'
 
 
 
@@ -283,34 +283,7 @@ const projects = [
   },
 ]
 
-const skills = {
-  Programming: ['Python', 'Java', 'C++', 'C', 'JavaScript', 'SQL'],
 
-  'AI & Machine Learning': [
-    'Machine Learning',
-    'Deep Learning',
-    'Computer Vision',
-    'NLP',
-    'LLMs',
-    'RAG',
-    'Agentic AI',
-    'Embeddings',
-  ],
-
-  Frameworks: [
-    'NumPy',
-    'Pandas',
-    'Matplotlib',
-    'Scikit-learn',
-    'TensorFlow',
-    'PyTorch',
-    'FastAPI',
-    'Flask',
-    'Streamlit',
-  ],
-
-  Tools: ['Git', 'GitHub', 'Google Colab', 'REST APIs'],
-}
 function GithubLogo() {
   return (
     <svg
@@ -478,31 +451,9 @@ function App() {
         
 
 <ArchitectureExplorer />
+<TechnicalConstellation />
 
-<section className="section skills-section" id="skills">
 
-          <div className="section-label">
-            04 / TECHNICAL CONSTELLATION
-          </div>
-
-          <h2>
-            My technology <span>universe.</span>
-          </h2>
-
-          <div className="skills-grid">
-            {Object.entries(skills).map(([category, items]) => (
-              <div className="skill-card" key={category}>
-                <h3>{category}</h3>
-
-                <div className="skill-tags">
-                  {items.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="section contact-section" id="contact">
           <div className="section-label">
