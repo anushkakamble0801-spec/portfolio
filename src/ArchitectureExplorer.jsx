@@ -183,6 +183,10 @@ function ArchitectureExplorer() {
     architecture.nodes.find((node) => node.id === selectedNode) ||
     architecture.nodes[0]
 
+    const selectedIndex = architecture.nodes.findIndex(
+  (node) => node.id === selected.id
+)
+
   function changeProject(project) {
     setActiveProject(project)
     setSelectedNode(architectures[project].nodes[0].id)
@@ -273,10 +277,14 @@ function ArchitectureExplorer() {
               </motion.button>
 
               {index !== architecture.nodes.length - 1 && (
-                <div className="flow-connector">
-                  <span className="flow-line" />
-                  <span className="flow-arrow">↓</span>
-                </div>
+                <div
+  className={`flow-connector ${
+    index < selectedIndex ? 'flow-connector-active' : ''
+  }`}
+>
+  <span className="flow-line" />
+  <span className="flow-arrow">↓</span>
+</div>
               )}
             </div>
           ))}
