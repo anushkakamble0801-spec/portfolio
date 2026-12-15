@@ -1,5 +1,5 @@
 
-
+import Astronaut from './components/Astronaut'
 import { motion } from 'framer-motion'
 import { Suspense, useRef } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import ArchitectureExplorer from './ArchitectureExplorer'
 import TechnicalConstellation from './TechnicalConstellation'
+import AboutUniverse from './AboutUniverse'
 
 
 
@@ -317,6 +318,7 @@ function App() {
     <>
       <Starfield />
       <CelestialCursor />
+      <Astronaut />
 
       <main>
         <nav className="navbar">
@@ -350,23 +352,56 @@ function App() {
 
             
 <motion.h1
-  initial={{ opacity: 0, y: 25 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8 }}
+  className="hero-title"
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.16,
+        delayChildren: 0.25,
+      },
+    },
+  }}
 >
-  AI & Machine
-  <br />
-  <span>Learning.</span>
+  <motion.span
+    className="title-line"
+    variants={{
+      hidden: { opacity: 0, y: 35, filter: 'blur(10px)' },
+      visible: {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        transition: { duration: 0.9, ease: 'easeOut' },
+      },
+    }}
+  >
+    Turning curiosity
+  </motion.span>
+
+  <motion.span
+    className="title-line title-highlight"
+    variants={{
+      hidden: { opacity: 0, y: 35, filter: 'blur(10px)' },
+      visible: {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        transition: { duration: 0.9, ease: 'easeOut' },
+      },
+    }}
+  >
+    into intelligence.
+  </motion.span>
 </motion.h1>
 
 <motion.p
-  initial={{ opacity: 0, y: 15 }}
+  initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.3, duration: 0.8 }}
+  transition={{ delay: 0.9, duration: 1 }}
 >
-  I'm Anushka Kamble, an Artificial Intelligence and Data
-  Science engineering student interested in machine learning,
-  deep learning, and building intelligent systems.
+  I'm Anushka Kamble, an AI and Data Science engineering student focused on machine learning, deep learning, and building intelligent applications.
 </motion.p>
 
             <div className="hero-actions">
@@ -394,24 +429,7 @@ function App() {
           </a>
         </section>
 
-        <section className="section about-section" id="about">
-          <div className="section-label">01 / THE RESEARCHER</div>
-
-          <h2>
-            Curiosity drives
-            <span> discovery.</span>
-          </h2>
-
-          
-
-          <div className="education-card">
-            <span>EDUCATION</span>
-            <h3>Bachelor of Engineering</h3>
-            <p>Artificial Intelligence and Data Science</p>
-            <p>University of Mumbai · 2023–2027</p>
-            <strong>CGPA: 8.00+</strong>
-          </div>
-        </section>
+        <AboutUniverse />
 
         <section className="section projects-section" id="projects">
           <div className="section-label">02 / MISSION ARCHIVE</div>
