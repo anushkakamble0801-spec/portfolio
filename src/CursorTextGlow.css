@@ -1,0 +1,23 @@
+
+.cursor-light-active {
+  background-image:
+    radial-gradient(
+      circle 85px at var(--glow-x) var(--glow-y),
+      rgba(224, 207, 255, 1) 0%,
+      rgba(180, 150, 255, 0.55) 30%,
+      transparent 72%
+    ),
+    linear-gradient(
+      var(--glow-base),
+      var(--glow-base)
+    );
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+
+  transition: background-image 0.1s ease;
+}

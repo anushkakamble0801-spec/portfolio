@@ -139,11 +139,7 @@ export default function Starfield() {
       ctx.font = '10px monospace'
       ctx.fillStyle = 'rgba(185, 225, 240, 0.8)'
       ctx.textAlign = 'left'
-      ctx.fillText(
-        'MUMBAI, INDIA',
-        markerX + 13,
-        markerY + 3
-      )
+      
 
       animationFrame = requestAnimationFrame(animate)
     }

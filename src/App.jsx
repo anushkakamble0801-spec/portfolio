@@ -1,8 +1,11 @@
 
 
+import MyStar from './MyStar'
+import TextSparkles from './TextSparkles'
+import CursorTextGlow from './CursorTextGlow'
 import Astronaut from './components/Astronaut'
 import { motion } from 'framer-motion'
-import { Suspense, useRef, lazy } from 'react'
+import { Suspense, useRef, lazy, useEffect, useState } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import {
   Stars,
@@ -327,19 +330,54 @@ function LinkedinLogo() {
     </svg>
   )
 }
+function LiveClock() {
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const updateTime = () => {
+      setTime(
+        new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      )
+    }
+
+    updateTime()
+    const interval = setInterval(updateTime, 1000)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <span className="profile-value clock-value">
+      {time || '--:--:--'} <span>IST</span>
+    </span>
+  )
+}
 
 function App() {
   return (
    <>
       <Starfield />
       <CelestialCursor />
+      <CursorTextGlow />
+      <TextSparkles />
       <Astronaut />
+        <MyStar />
 
       <main>
         <nav className="navbar">
           <a href="#home" className="logo">
-            ANUSHKA<span>.</span>
-          </a>
+  <img
+    src="/memoji.png"
+    alt="Anushka's Memoji"
+    className="nav-memoji"
+  />
+</a>
 
           <div className="nav-links">
             <a href="#about">About</a>
@@ -392,7 +430,7 @@ function App() {
       },
     }}
   >
-    Turning curiosity
+    Anushka
   </motion.span>
 
   <motion.span
@@ -407,17 +445,46 @@ function App() {
       },
     }}
   >
-    into intelligence.
+    Kamble.
   </motion.span>
 </motion.h1>
 
-<motion.p
+<motion.div
+  className="hero-profile"
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 0.9, duration: 1 }}
 >
-  I'm Anushka Kamble, an AI and Data Science engineering student focused on machine learning, deep learning, and building intelligent applications.
-</motion.p>
+  <div className="profile-heading">
+    <span className="profile-line" />
+    <span>PERSONAL TRANSMISSION</span>
+  </div>
+
+  <div className="profile-grid">
+    <div className="profile-item">
+      <span className="profile-label">UNIVERSITY</span>
+      <span className="profile-value">University of Mumbai</span>
+    </div>
+
+    <div className="profile-item">
+      <span className="profile-label">LOCATION</span>
+      <span className="profile-value">Mumbai, India</span>
+    </div>
+
+    <div className="profile-item profile-email">
+      <span className="profile-label">EMAIL</span>
+      <a className="profile-value" href="mailto:anushkakamble0801@gmail.com">
+        anushkakamble0801@gmail.com
+        <ArrowUpRight size={13} />
+      </a>
+    </div>
+
+    <div className="profile-item">
+      <span className="profile-label">LOCAL TIME</span>
+      <LiveClock />
+    </div>
+  </div>
+</motion.div>
 
             <div className="hero-actions">
               <a href="#projects" className="primary-btn">
@@ -469,21 +536,34 @@ function App() {
         <span className="mission-number">
           MISSION / {project.number}
         </span>
+
         <span className="mission-status">
           <span className="status-dot" />
-          ARCHIVED
+          COMPLETED
         </span>
       </div>
 
       <div className="mission-art">
-        <div className="mission-orbit orbit-one" />
-        <div className="mission-orbit orbit-two" />
-        <div className="mission-orbit orbit-three" />
-        <div className="mission-core" />
-        <span className="mission-art-label">
-          {project.number}
-        </span>
-      </div>
+  <div className="art-grid" />
+
+  <div className="art-visual">
+    <div className="art-panel" />
+    <div className="art-core" />
+
+    <span className="art-node node-one" />
+    <span className="art-node node-two" />
+    <span className="art-node node-three" />
+    <span className="art-node node-four" />
+  </div>
+
+  <span className="mission-art-label">
+    {project.number}
+  </span>
+
+  <span className="mission-art-caption">
+    {project.category.toUpperCase()}
+  </span>
+</div>
 
       <div className="mission-content">
         <span className="mission-category">
@@ -502,17 +582,19 @@ function App() {
       </div>
 
       <div className="mission-bottom">
-        <span>ANUSHKA KAMBLE</span>
+        <span className="mission-author">
+          ANUSHKA KAMBLE
+        </span>
 
         {project.github ? (
           <a
             href={project.github}
             target="_blank"
-            rel="noreferrer"
-            aria-label={`View ${project.title} on GitHub`}
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} source code on GitHub`}
           >
             <GithubLogo />
-            <span>VIEW SOURCE</span>
+            <span>EXPLORE REPOSITORY</span>
             <ArrowUpRight size={15} />
           </a>
         ) : (
@@ -524,8 +606,6 @@ function App() {
     </article>
   ))}
 </div>
-
-
         
 
         </section>

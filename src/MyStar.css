@@ -1,0 +1,123 @@
+
+.my-star-container {
+  position: fixed;
+  top: 14%;
+  right: 5%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.my-star-orbit {
+  position: relative;
+  width: 55px;
+  height: 55px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.my-star {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: starPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 9px rgba(210, 180, 255, 0.8));
+  transition: transform 0.4s ease;
+}
+
+.my-star-orbit:hover .my-star {
+  transform: scale(1.3) rotate(15deg);
+}
+
+.star-spark {
+  position: absolute;
+  color: #e8d5ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spark-one {
+  top: -12px;
+  right: -12px;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.spark-two {
+  bottom: -8px;
+  left: -12px;
+  animation: sparkle 3s ease-in-out 1.5s infinite;
+}
+
+.star-message {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  width: 145px;
+  text-align: center;
+  opacity: 0;
+  transition: all 0.35s ease;
+  pointer-events: none;
+}
+
+.star-message span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #e4d2ff;
+}
+
+.star-message p {
+  margin-top: 5px;
+  font-size: 11px;
+  color: rgba(235, 225, 255, 0.8);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.my-star-orbit:hover .star-message,
+.my-star-orbit:focus-within .star-message {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .my-star-container {
+    top: 23%;
+    left: 7%;
+  }
+
+  .my-star-orbit {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-star,
+  .star-spark {
+    animation: none;
+  }
+}

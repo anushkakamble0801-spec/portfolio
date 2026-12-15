@@ -1,0 +1,49 @@
+
+/* Soft stardust glow on hovered text */
+.stardust-active {
+  text-shadow:
+    0 0 2px rgba(218, 200, 255, 0.35),
+    0 0 5px rgba(165, 135, 255, 0.18);
+  transition: text-shadow 180ms ease;
+}
+
+/* Individual floating sparkles */
+.cursor-sparkle {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+  border-radius: 50%;
+  background: #e8dcff;
+  box-shadow:
+    0 0 5px #e8dcff,
+    0 0 11px rgba(183, 150, 255, 0.8),
+    0 0 18px rgba(150, 120, 255, 0.45);
+  animation: sparkleFloat 650ms ease-out forwards;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translate(0, 0);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.1) translate(var(--drift-x), var(--drift-y));
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-sparkle {
+    animation: none;
+    display: none;
+  }
+}
