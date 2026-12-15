@@ -48,7 +48,7 @@ export default function Starfield() {
             ? Math.random() * 1.5 + 1
             : Math.random() * 0.9 + 0.25,
           speed: Math.random() * 1.2 + 0.4,
-          alpha: Math.random() * 0.65 + 0.2,
+          alpha: Math.random() * 0.75 + 0.2,
           twinkle: Math.random() * 0.012 + 0.003,
           bright: isBright,
         })

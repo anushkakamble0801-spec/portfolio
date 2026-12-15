@@ -1,7 +1,8 @@
 
+
 import Astronaut from './components/Astronaut'
 import { motion } from 'framer-motion'
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, lazy } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import {
   Stars,
@@ -21,8 +22,13 @@ import {
   Mail,
   ArrowDown,
 } from 'lucide-react'
-import ArchitectureExplorer from './ArchitectureExplorer'
-import TechnicalConstellation from './TechnicalConstellation'
+const ArchitectureExplorer = lazy(
+  () => import('./ArchitectureExplorer')
+)
+
+const TechnicalConstellation = lazy(
+  () => import('./TechnicalConstellation')
+)
 import AboutUniverse from './AboutUniverse'
 
 
@@ -241,6 +247,7 @@ function SpaceScene() {
   )
 }
 
+
 const projects = [
   {
     number: '01',
@@ -248,7 +255,8 @@ const projects = [
     category: 'Computer Vision',
     description:
       'Deep learning model for land-use and land-cover classification using the EuroSAT dataset. Achieved approximately 84.43% accuracy.',
-    stack: 'Python · TensorFlow · Pandas',
+    stack: ['Python', 'TensorFlow', 'Pandas'],
+    theme: 'satellite',
   },
   {
     number: '02',
@@ -256,7 +264,8 @@ const projects = [
     category: 'AI / Cybersecurity',
     description:
       'Contributed to the machine learning component of an AI-powered cybersecurity and threat detection system.',
-    stack: 'Python · Machine Learning',
+    stack: ['Python', 'Machine Learning'],
+    theme: 'security',
   },
   {
     number: '03',
@@ -264,7 +273,8 @@ const projects = [
     category: 'Full Stack Development',
     description:
       'A web application for residents to submit, manage and track society-related complaints.',
-    stack: 'React · Node.js · MongoDB',
+    stack: ['React', 'Node.js', 'MongoDB'],
+    theme: 'portal',
   },
   {
     number: '04',
@@ -272,7 +282,9 @@ const projects = [
     category: 'Deep Learning',
     description:
       'A character-level GPT implementation built from scratch, exploring transformer architecture and model training.',
-    stack: 'Python · PyTorch',
+    stack: ['Python', 'PyTorch'],
+    theme: 'neural',
+    github: 'https://github.com/anushkakamble0801-spec/nanogpt-v2',
   },
   {
     number: '05',
@@ -280,9 +292,12 @@ const projects = [
     category: 'Generative AI',
     description:
       'An exploration of document chunking, embeddings and semantic similarity for retrieval-based AI systems.',
-    stack: 'Python · Embeddings',
+    stack: ['Python', 'Embeddings'],
+    theme: 'rag',
+    github: 'https://github.com/anushkakamble0801-spec/rag-system',
   },
 ]
+
 
 
 function GithubLogo() {
@@ -315,7 +330,7 @@ function LinkedinLogo() {
 
 function App() {
   return (
-    <>
+   <>
       <Starfield />
       <CelestialCursor />
       <Astronaut />
@@ -443,91 +458,174 @@ function App() {
             and engineering projects.
           </p>
 
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <div className="project-top">
-                  <span>{project.number}</span>
-                  <ArrowUpRight size={20} />
-                </div>
+          
+<div className="mission-grid">
+  {projects.map((project) => (
+    <article
+      className={`mission-card mission-${project.theme}`}
+      key={project.number}
+    >
+      <div className="mission-card-top">
+        <span className="mission-number">
+          MISSION / {project.number}
+        </span>
+        <span className="mission-status">
+          <span className="status-dot" />
+          ARCHIVED
+        </span>
+      </div>
 
-                <span className="project-category">
-                  {project.category}
-                </span>
+      <div className="mission-art">
+        <div className="mission-orbit orbit-one" />
+        <div className="mission-orbit orbit-two" />
+        <div className="mission-orbit orbit-three" />
+        <div className="mission-core" />
+        <span className="mission-art-label">
+          {project.number}
+        </span>
+      </div>
 
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
+      <div className="mission-content">
+        <span className="mission-category">
+          {project.category}
+        </span>
 
-                <div className="project-stack">
-                  {project.stack}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <h3>{project.title}</h3>
+
+        <p>{project.description}</p>
+
+        <div className="mission-stack">
+          {project.stack.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mission-bottom">
+        <span>ANUSHKA KAMBLE</span>
+
+        {project.github ? (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View ${project.title} on GitHub`}
+          >
+            <GithubLogo />
+            <span>VIEW SOURCE</span>
+            <ArrowUpRight size={15} />
+          </a>
+        ) : (
+          <span className="mission-entry-label">
+            PROJECT ENTRY
+          </span>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+
 
         
 
-<ArchitectureExplorer />
-<TechnicalConstellation />
-
-
-
-        <section className="section contact-section" id="contact">
-          <div className="section-label">
-            05 / FINAL TRANSMISSION
-          </div>
-
-          <h2>
-            Let's build something
-            <span> intelligent.</span>
-          </h2>
-
-          <p className="section-description">
-            Interested in AI, engineering, research
-            opportunities or meaningful collaborations?
-            Let's connect.
-          </p>
-
-          <a
-            href="mailto:anushkakamble0801@gmail.com"
-            className="primary-btn"
-          >
-            <Mail size={17} /> Get in touch
-          </a>
-
-          <div className="social-links">
-            <a
-              href="https://github.com/anushkakamble0801-spec"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <GithubLogo />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/anushka-kamble-6265a12b7"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <LinkedinLogo />
-            </a>
-          </div>
         </section>
 
-        <footer>
-          <a href="#home" className="logo">
-            ANUSHKA<span>.</span>
-          </a>
+        <Suspense fallback={<div className="section-loading">Loading technical showcase...</div>}>
+  <ArchitectureExplorer />
+  <TechnicalConstellation />
+</Suspense>
 
-          <span>Designed among the stars · 2026</span>
-        </footer>
+
+
+        
+<section className="section contact-section" id="contact">
+  <div className="contact-inner">
+    <div className="section-label">
+      05 / ESTABLISH CONNECTION
+    </div>
+
+    <p className="contact-eyebrow">
+      HAVE A PROJECT OR OPPORTUNITY?
+    </p>
+
+    <h2>
+      Let's build something
+      <span> intelligent.</span>
+    </h2>
+
+    <p className="contact-description">
+      I'm interested in machine learning, deep learning,
+      AI engineering, research and meaningful collaborations.
+      If you'd like to connect or discuss an idea, feel free
+      to reach out.
+    </p>
+
+    <div className="contact-actions">
+      <a
+        href="mailto:anushkakamble0801@gmail.com"
+        className="contact-email-btn"
+      >
+        <Mail size={17} />
+        <span>Send me an email</span>
+        <ArrowUpRight size={16} />
+      </a>
+    </div>
+
+    <div className="contact-socials">
+      <a
+        href="https://github.com/anushkakamble0801-spec"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit GitHub profile"
+      >
+        <GithubLogo />
+        <span>GitHub</span>
+        <ArrowUpRight size={14} />
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/anushka-kamble-6265a12b7"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit LinkedIn profile"
+      >
+        <LinkedinLogo />
+        <span>LinkedIn</span>
+        <ArrowUpRight size={14} />
+      </a>
+    </div>
+
+    <div className="contact-location">
+      <span className="status-dot" />
+      BASED IN MUMBAI, INDIA
+    </div>
+  </div>
+</section>
+
+
+        
+<footer className="site-footer">
+  <a href="#home" className="logo">
+    ANUSHKA<span>.</span>
+  </a>
+
+  <span className="footer-note">
+    Designed and developed by Anushka Kamble.
+  </span>
+
+  <a href="#home" className="back-to-top">
+    BACK TO TOP <ArrowUpRight size={14} />
+  </a>
+</footer>
+
       </main>
     </>
   )
 }
+
+
+
+
 
 
 export default App
