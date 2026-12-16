@@ -1,65 +1,68 @@
+
 import { useState } from 'react'
 import './AboutUniverse.css'
 
 const sections = {
   about: {
     title: 'About Me',
-    subtitle: 'THE PERSON BEHIND THE CODE',
+    subtitle: 'THE PERSON BEHIND THE SYSTEMS',
     description:
-      'I am Anushka Kamble, an Artificial Intelligence and Data Science engineering student focused on machine learning, deep learning, and building intelligent applications.',
+      "I'm an Artificial Intelligence and Data Science engineering student interested in understanding how intelligent systems work — from the underlying mathematics and architectures to their practical implementation. I enjoy breaking complex problems into smaller pieces, analysing how they work, and building solutions through experimentation.",
     details: [
-      'Artificial Intelligence',
-      'Data Science',
-      'Practical problem solving',
+      'AI & Data Science Engineering',
+      'Problem-solving through implementation',
+      'Learning by building',
     ],
   },
 
   education: {
     title: 'Education',
-    subtitle: 'MY ACADEMIC JOURNEY',
+    subtitle: 'MY ACADEMIC FOUNDATION',
     description:
-      'Bachelor of Engineering in Artificial Intelligence and Data Science at the University of Mumbai.',
+      'Pursuing a Bachelor of Engineering in Artificial Intelligence and Data Science at the University of Mumbai, with a focus on building strong foundations in computing and intelligent systems.',
     details: [
       'University of Mumbai',
-      '2023 – 2027',
-      'CGPA: 8.00+',
+      'Bachelor of Engineering',
+      '2023 – 2027 · CGPA: 8.00+',
     ],
   },
 
   projects: {
     title: 'Projects',
-    subtitle: 'THINGS I HAVE BUILT',
+    subtitle: 'IDEAS TURNED INTO IMPLEMENTATIONS',
     description:
-      'I enjoy understanding how intelligent systems work by implementing concepts and developing practical projects.',
+      'I learn by building. My projects explore how machine learning and modern AI architectures work, with an emphasis on understanding the concepts behind each implementation.',
     details: [
-      'nanoGPT — Transformer from scratch',
-      'RAG System — Retrieval and semantic search',
-      'Satellite Image Classification',
+      'nanoGPT — Character-level GPT built from scratch',
+      'nanoGPT-v2 — Full-stack GPT application',
+      'RAG System — Semantic search and document chunking',
+      'Satellite Image Classification — Deep learning',
     ],
   },
 
   interests: {
     title: 'Interests',
-    subtitle: 'WHAT I EXPLORE',
+    subtitle: 'AREAS I LIKE TO EXPLORE',
     description:
-      'My technical interests lie in understanding modern AI architectures and exploring how machine learning can solve real-world problems.',
+      "I'm particularly interested in the architectures and techniques behind modern AI systems, and in understanding how they can be developed into useful applications.",
     details: [
-      'Machine Learning',
-      'Deep Learning',
-      'Transformers and NLP',
+      'Deep Learning and Neural Networks',
+      'Transformers and Natural Language Processing',
       'Retrieval-Augmented Generation',
+      'AI Agents and LLM Engineering',
     ],
   },
 
   goals: {
     title: 'Goals',
-    subtitle: 'WHERE I AM HEADED',
+    subtitle: "THE DIRECTION I'M WORKING TOWARDS",
     description:
-      'I aim to grow as an AI engineer, strengthen my understanding of intelligent systems, and eventually explore deep learning research.',
+      'My goal is to grow as an AI engineer with a strong understanding of machine learning and deep learning. Over time, I want to move beyond using existing tools and develop the ability to design, understand, and experiment with intelligent systems.',
     details: [
       'AI Engineering',
       'Advanced Deep Learning',
-      'Research and experimentation',
+      'Building intelligent applications',
+      'Long-term interest in research',
     ],
   },
 }
@@ -96,8 +99,10 @@ export default function AboutUniverse() {
   const content = sections[active]
 
   return (
-    <section className="section about-section universe-section" id="about">
-
+    <section
+      className="section about-section universe-section"
+      id="about"
+    >
       <div className="section-label">
         01 / THE UNIVERSE WITHIN
       </div>
@@ -109,14 +114,12 @@ export default function AboutUniverse() {
         </h2>
 
         <p>
-          Explore the different parts of my journey through the planets.
+          The ideas, interests, and work that shape how I approach AI.
         </p>
       </div>
 
       <div className="universe-layout">
-
         <div className="universe-stage">
-
           <div className="orbit orbit-outer" />
           <div className="orbit orbit-middle" />
           <div className="orbit orbit-inner" />
@@ -145,6 +148,7 @@ export default function AboutUniverse() {
               aria-pressed={active === planet.id}
             >
               <span className="planet-sphere" />
+
               <span className="planet-label">
                 <small>{planet.label}</small>
                 {planet.name}
@@ -155,11 +159,9 @@ export default function AboutUniverse() {
           <span className="universe-caption">
             SELECT A PLANET TO EXPLORE
           </span>
-
         </div>
 
         <div className="universe-info" aria-live="polite">
-
           <div className="info-topline">
             <span className="info-dot" />
             {content.subtitle}
@@ -169,14 +171,19 @@ export default function AboutUniverse() {
             {content.title}
           </h3>
 
-          <p className="info-description" key={`${active}-description`}>
+          <p
+            className="info-description"
+            key={`${active}-description`}
+          >
             {content.description}
           </p>
 
           <div className="info-details">
             {content.details.map((detail, index) => (
               <div className="info-detail" key={detail}>
-                <span>0{index + 1}</span>
+                <span>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <p>{detail}</p>
               </div>
             ))}
@@ -186,9 +193,7 @@ export default function AboutUniverse() {
             <span>ANUSHKA KAMBLE</span>
             <span>19°04' N · 72°52' E</span>
           </div>
-
         </div>
-
       </div>
     </section>
   )
