@@ -245,7 +245,9 @@ function App() {
   <div className="profile-grid">
     <div className="profile-item">
       <span className="profile-label">UNIVERSITY</span>
-      <span className="profile-value">University of Mumbai</span>
+      <span className="profile-value">
+  University of Mumbai <span className="graduation-year">’27</span>
+</span>
     </div>
 
     <div className="profile-item">

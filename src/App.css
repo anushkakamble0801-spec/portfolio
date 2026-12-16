@@ -2030,14 +2030,13 @@ textarea {
   letter-spacing: -0.065em;
   line-height: 0.98;
 }
-@font-face {
+ @font-face {
   font-family: 'StarShield';
   src: url('/fonts/star-shield-2-font/StarShieldV2-9M52K.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-}
-
+ }
 /* Futuristic display typography */
 .hero h1 {
   font-family: 'StarShield', sans-serif;
@@ -2656,4 +2655,60 @@ body {
   .art-node {
     animation: none;
   }
+}
+
+
+
+/* =========================================
+   GLOBAL TYPOGRAPHY — DEFAULT SYSTEM FONT
+========================================= */
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+body,
+button,
+a,
+input,
+textarea,
+h1,
+h2,
+h3,
+h4,
+.logo,
+.hero h1,
+.hero-title,
+.section-title,
+.mission-content h3,
+.contact-eyebrow,
+.profile-label,
+.profile-heading,
+.clock-value,
+.mission-number,
+.mission-status,
+.mission-category,
+.mission-stack span,
+.mission-bottom a,
+.contact-location,
+.back-to-top {
+  font-family: inherit !important;
+}
+
+.hero h1,
+.hero-title {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.section h2 {
+  font-weight: 600;
+}
+
+.graduation-year {
+  font-size: 0.85em;
+  opacity: 0.65;
+  margin-left: 4px;
+  font-weight: 500;
 }
